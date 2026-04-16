@@ -1,40 +1,71 @@
-# Sentiment Analysis for Multimodal data
+# Image Classification Pipeline (PyTorch)
 
-## Requirement
-The code is built with following libraries:
-- pytorch
-- scikit-learn
-- einops
-- ftfy
-- regex
-- pandas
-- orjson
-- h5py
-- wandb
-- tqdm
-- rich
-- termcolor
+## Overview
+This project provides a reproducible and configurable pipeline for image classification tasks using PyTorch.  
+The goal is to build a flexible training framework that allows easy experimentation with different models, datasets, and training configurations.
 
-Extra setup is required for data preprocessing. Please refer to [preprocessing](preprocessing/).
+---
 
-## Usage
-### Testing
+## Task Definition
+- Task: Image Classification  
+- Input: Image data  
+- Output: Class label  
 
-We follow the linear-probe evaluation protocol employed in CLIP.
-To test the pre-trained model on a specific dataset, run
-```
-python linear_eval.py \
-  --dataset <dataset_name> \
-  --ckpt-path <path_to_the_pretrained_model>
-```
+---
 
-### Training
+## Dataset
 
-To do training on the YouTube video dataset with default settings, run
-```
-python main.py \
-  --video-path <path_to_the_video_frames_folder> \
-  --caption-path <path_to_the_video_caption_folder> \
-  --sentiment-path <path_to_the_sentiment_logits_file> \
-  --index-path <path_to_the_index_file>
-```
+Supports multiple formats:
+
+### Folder Structure
+dataset/
+├── class1/
+│   ├── img1.jpg
+│   ├── img2.jpg
+├── class2/
+│   ├── img3.jpg
+
+### CSV Format
+- image path
+- label
+
+---
+
+## Key Features
+- Config-based training (YAML)
+- Multiple model support (timm)
+- Modular design
+- TensorBoard logging
+- Reproducible experiments
+
+---
+
+## Model
+- ResNet
+- EfficientNet
+- Vision Transformer
+
+---
+
+## Project Structure
+archs/        # models  
+data/         # dataloaders  
+losses/       # loss functions  
+metrics/      # evaluation  
+models/       # training logic  
+options/      # configs  
+utils/        # helpers  
+
+---
+
+## Installation
+pip install -r requirements.txt
+
+---
+
+## How to Run
+python train_imgcls.py -opt options/train/xxx.yml
+
+---
+
+
