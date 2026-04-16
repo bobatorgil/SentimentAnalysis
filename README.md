@@ -18,12 +18,14 @@ The goal is to build a flexible training framework that allows easy experimentat
 Supports multiple formats:
 
 ### Folder Structure
+```
 dataset/
 ├── class1/
 │   ├── img1.jpg
 │   ├── img2.jpg
 ├── class2/
 │   ├── img3.jpg
+```
 
 ### CSV Format
 - image path
@@ -59,12 +61,16 @@ utils/        # helpers
 ---
 
 ## Installation
+```
 pip install -r requirements.txt
+```
 
 ---
 
 ## How to Run
+```
 python train_imgcls.py -opt options/train/xxx.yml
+```
 
 ---
 
